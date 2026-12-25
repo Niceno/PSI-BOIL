@@ -67,7 +67,8 @@ void BiCGS :: solve(Matrix & A, Scalar & x, Scalar & b,
     /*---------------------------+
     |  if rho == 0 method fails  |
     +---------------------------*/
-    if( sqrt(rho) < res_tol ) break;
+    //if( sqrt(rho) < res_tol ) break;
+    if( sqrt(fabs(rho)) < res_tol ) break;
 
     if(i == 0) {
       /*--------+ 
