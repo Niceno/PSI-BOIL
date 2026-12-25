@@ -33,7 +33,7 @@ class Nucleation {
     int dsize() const { return dsites.size(); }
 
     void plant();
-    void replant();
+    void replant(Scalar * qsink_nucl = NULL);
     void cutneck(const real r);
     void add(const Site & s);
     void deactivate_sites();
@@ -117,7 +117,7 @@ class Nucleation {
     void vol_area(std::vector<Site> & s);
     void vol_area_dummy(const int ns, const int nsd);
     void plant_clr(std::vector<Site> & s, const int ns);
-    void heat_sink(std::vector<Site> & s, const int ns);
+    void heat_sink(std::vector<Site> & s, const int ns, Scalar * qsink_nucl = NULL);
     void insert_dmicro(std::vector<Site> & s, const int ns);
     void plant_dummy_site(const int nsd);
 

@@ -3,7 +3,8 @@
 /***************************************************************************//**
 *  give heat sink into wall
 *******************************************************************************/
-void Nucleation::heat_sink(std::vector<Site> & s, const int ns) {
+void Nucleation::heat_sink(std::vector<Site> & s, const int ns,
+                           Scalar * qsink_nucl) {
 
   real vol_seed  = s[ns].vol_bubble();   // volume of seed
   real area_base = s[ns].area_base();  // area of bubble-base
@@ -58,6 +59,7 @@ void Nucleation::heat_sink(std::vector<Site> & s, const int ns) {
 		real q_sink = (1.0-cseed) * (q_heater+p_wall_super);  //[W]
 		sum_q_sink += q_sink;  //[W]
 		(*qsrc)[i][j][k-1] -= q_sink;  //[W]
+                if (qsink_nucl) (*qsink_nucl)[i][j][k-1] = q_sink;
                 //std::cout<<"wall_super= "<<wall_super<<" Tw "<<Tw
                 //         <<" Tsat "<<Tsat<<" cps= "<<cps<<" cseed "<<cseed<<"\n";
                 //std::cout<<"cseed= "<<cseed<<" clr= "<<(*clr)[i][j][k]
@@ -70,6 +72,7 @@ void Nucleation::heat_sink(std::vector<Site> & s, const int ns) {
                               * (1.0-cseed) * qsrc->dV(i,j,k-1);
 		sum_q_sink += q_sink;  //[W]
                 (*qsrc)[i][j][k-1] -= q_sink; //[W]
+                if (qsink_nucl) (*qsink_nucl)[i][j][k-1] = q_sink;
               }
             }
           }

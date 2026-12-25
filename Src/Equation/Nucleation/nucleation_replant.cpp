@@ -3,7 +3,7 @@
 /***************************************************************************//**
 *  plant nucleation site
 *******************************************************************************/
-void Nucleation::replant () {
+void Nucleation::replant (Scalar * qsink_nucl) {
 
   boil::timer.start("nucleation replant");
 
@@ -81,7 +81,7 @@ void Nucleation::replant () {
 
         } else {
           /* heat sink < bubble energy */
-          heat_sink(sites,ns);
+          heat_sink(sites,ns,qsink_nucl);
           sites[ns].set_heat_sink_current(true); /* flag for current time step */
         }
 
@@ -129,7 +129,7 @@ void Nucleation::replant () {
 	     * while heat-sink is given */
             sites[ns].set_qsink(true);
             /* calculate heat sink (clr is not modified in this function) */
-            heat_sink(sites,ns);
+            heat_sink(sites,ns,qsink_nucl);
             sites[ns].set_heat_sink_current(true); /* for current time step */
           }
         }
@@ -215,7 +215,7 @@ void Nucleation::replant () {
 	    insert_dmicro(sites,ns);
 
 	    /* give heat sink */
-            heat_sink(sites,ns);
+            heat_sink(sites,ns,qsink_nucl);
             sites[ns].set_heat_sink_current(true); /* flag current time step */
 
             sites[ns].set_req_replant( true );
@@ -266,7 +266,7 @@ void Nucleation::replant () {
     dsites[nsd].set_sink_energy(0.0);
     if (dsites[nsd].heat_sink_current()) {
       //std::cout<<"replant:heat_sink(dsites)\n";
-      heat_sink(dsites,nsd);  //dsites[nsd].set_sink_energy() is computed here
+      heat_sink(dsites,nsd,qsink_nucl);  //dsites[nsd].set_sink_energy() is computed here
     }
   }
   qsrc->exchange();
