@@ -532,7 +532,7 @@ int main(int argc, char ** argv) {
     /*---------------------------+
     |  solve transport equation  |
     +---------------------------*/
-#ifdef VOF
+#ifndef USE_VOF
     conc.advance();
 #else
     //conc.advance_with_extrapolation(false,ResTol(1e-7),uvw,f,one,&uvw_1,zero,&uvw_2);
