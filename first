@@ -83,7 +83,8 @@ else
     autoconf
     autoheader
     automake --add-missing
-    ./configure CC=mpiicc CXX=mpiicpc CXXFLAGS='-O2 -std=c++11 -fp-trap-all=common'
+    #./configure CC=mpiicc CXX=mpiicpc CXXFLAGS='-O2 -std=c++11 -fp-trap-all=common'  // slow down x2
+    ./configure CC=mpiicc CXX=mpiicpc CXXFLAGS='-O2 -std=c++11'
     cd Src/Parallel; ln -f -s parallel.h mpi_macros.h; cd ../../
   elif [ $1 = "INTEL2024" ]; then
     aclocal
